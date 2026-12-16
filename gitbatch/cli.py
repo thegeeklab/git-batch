@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 import git
 
 from gitbatch import __version__
-from gitbatch.logging import SingleLog
+from gitbatch.logger import SingleLog
 from gitbatch.utils import copy, normalize_path, to_bool
 
 
@@ -26,7 +26,7 @@ class GitBatch:
         self.config: dict[str, Any] = self._config()
         self.run()
 
-    def _cli_args(self) -> argparse.Namespace:
+    def _cli_args(self) -> dict[str, Any]:
         parser = argparse.ArgumentParser(
             description=("Clone single branch from all repositories listed in a file")
         )
@@ -38,7 +38,7 @@ class GitBatch:
             "-q", dest="logging.level", action="append_const", const=1, help="decrease log level"
         )
 
-        return parser.parse_args()
+        return parser.parse_args().__dict__
 
     def _config(self) -> dict[str, Any]:
         config: dict[str, Any] = {}
@@ -47,9 +47,8 @@ class GitBatch:
         # Override correct log level from argparse
         levels = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
         log_level = levels.index("ERROR")
-        tmp_dict = self.args.__dict__
-        if tmp_dict.get("logging.level"):
-            for adjustment in tmp_dict["logging.level"]:
+        if self.args.get("logging.level"):
+            for adjustment in self.args["logging.level"]:
                 log_level = min(len(levels) - 1, max(log_level + adjustment, 0))
         config["logging"]["level"] = levels[log_level]
 

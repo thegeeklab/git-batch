@@ -15,7 +15,9 @@
     "pythonjsonlogger",
     "_winapi",
     "winerror",
-    "fspath"
+    "fspath",
+    "capsys",
+    "autouse"
   ],
   "ignorePaths": [
     ".woodpecker",

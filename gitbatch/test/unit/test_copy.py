@@ -1,19 +1,20 @@
+"""Test copy utilities."""
+
 import os
-import sys
 import tempfile
-import shutil
-from unittest.mock import patch, MagicMock
-import pytest
-from typing import List, Optional, Union, Any, Callable, Tuple
 from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import pytest
 
 from gitbatch.utils.copy import (
-    _islink,
     _copytree,
-    simple_copy_tree,
-    simple_copy_stat,
+    _islink,
     simple_copy,
+    simple_copy_stat,
+    simple_copy_tree,
 )
+
 
 @pytest.mark.parametrize(
     "path_type,is_link",
@@ -39,6 +40,7 @@ def test_islink(path_type: str, is_link: bool) -> None:
             assert _islink(link_path) is True
             os.unlink(link_path)
 
+
 @pytest.mark.parametrize(
     "symlinks,ignore_dangling,dirs_exist_ok",
     [
@@ -47,7 +49,9 @@ def test_islink(path_type: str, is_link: bool) -> None:
         (False, True, True),
     ],
 )
-def test_copytree(tmp_path: Path, symlinks: bool, ignore_dangling: bool, dirs_exist_ok: bool) -> None:
+def test_copytree(
+    tmp_path: Path, symlinks: bool, ignore_dangling: bool, dirs_exist_ok: bool
+) -> None:
     """Test the _copytree function with different parameters."""
     src_dir = tmp_path / "src"
     dst_dir = tmp_path / "dst"
@@ -78,6 +82,7 @@ def test_copytree(tmp_path: Path, symlinks: bool, ignore_dangling: bool, dirs_ex
     assert result == str(dst_dir)
     assert (dst_dir / "test.txt").exists()
 
+
 @pytest.mark.parametrize(
     "symlinks,ignore_dangling,dirs_exist_ok",
     [
@@ -86,7 +91,9 @@ def test_copytree(tmp_path: Path, symlinks: bool, ignore_dangling: bool, dirs_ex
         (False, True, True),
     ],
 )
-def test_simple_copy_tree(tmp_path: Path, symlinks: bool, ignore_dangling: bool, dirs_exist_ok: bool) -> None:
+def test_simple_copy_tree(
+    tmp_path: Path, symlinks: bool, ignore_dangling: bool, dirs_exist_ok: bool
+) -> None:
     """Test the simple_copy_tree function with different parameters."""
     src_dir = tmp_path / "src"
     dst_dir = tmp_path / "dst"
@@ -109,6 +116,7 @@ def test_simple_copy_tree(tmp_path: Path, symlinks: bool, ignore_dangling: bool,
     assert result == str(dst_dir)
     assert (dst_dir / "test.txt").exists()
 
+
 def test_simple_copy_stat(tmp_path: Path) -> None:
     """Test the simple_copy_stat function."""
     src = tmp_path / "src"
@@ -118,6 +126,7 @@ def test_simple_copy_stat(tmp_path: Path) -> None:
 
     # Just test that it doesn't raise an exception
     simple_copy_stat(str(src), str(dst))
+
 
 @pytest.mark.parametrize(
     "follow_symlinks",
