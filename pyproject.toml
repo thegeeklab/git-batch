@@ -73,7 +73,6 @@ exclude = [
   "__pycache__",
   "build",
   "dist",
-  "test",
   "*.pyc",
   "*.egg-info",
   ".cache",
@@ -116,6 +115,9 @@ select = [
   "ERA",
   "RUF",
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"test_*.py" = ["S", "ARG"]
 
 [tool.ruff.lint.flake8-builtins]
 builtins-allowed-modules = ["logging", "copy"]
