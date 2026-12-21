@@ -40,13 +40,13 @@ python-json-logger = "4.2.0"
 git-batch = "gitbatch.cli:main"
 
 [tool.poetry.group.dev.dependencies]
-ruff = "0.17.7"
+ruff = "0.17.8"
 pytest = "9.2.0"
 pytest-mock = "3.17.0"
 pytest-cov = "7.1.0"
 toml = "0.10.2"
-mypy = "2.4.1"
-types-colorama = "0.4.15.20260508"
+mypy = "2.5.0"
+types-colorama = "0.4.15.20261216"
 
 [tool.poetry-dynamic-versioning]
 enable = true
